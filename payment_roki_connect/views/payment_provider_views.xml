@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">ROKI Connect Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group invisible="code != 'roki'">
+                    <field name="roki_secret_key"
+                           required="code == 'roki' and is_live"
+                           password="True"/>
+                    <field name="roki_webhook_url" readonly="1" widget="CopyClipboardChar"/>
+                    <field name="roki_webhook_secret"
+                           password="True"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+</odoo>

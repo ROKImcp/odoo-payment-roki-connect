@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">ROKI Connect Transaction Form</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <!-- `provider_code` debe estar en la vista para que el atributo `invisible`
+                     del boton pueda evaluarlo. -->
+                <field name="provider_code" invisible="1"/>
+                <button type="object"
+                        name="action_roki_void"
+                        string="Void at ROKI"
+                        confirm="This voids the payment at ROKI Connect. It only works before the payment settles; after that, use a refund. Continue?"
+                        invisible="provider_code != 'roki' or state != 'done'"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group name="roki_details"
+                       string="ROKI Connect"
+                       invisible="provider_code != 'roki'">
+                    <field name="roki_transaction_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

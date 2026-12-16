@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Odoo 20 cambio la relacion: un payment.method ya no es global y compartido entre
+         proveedores, cada uno pertenece a UN proveedor (provider_id). En 19 el proveedor se ligaba
+         a payment.payment_method_card con Command.set; ese registro ya no existe en el modulo
+         `payment` de 20, y sin un metodo propio el proveedor no aparece en el checkout. -->
+    <record id="payment_method_card" model="payment.method">
+        <field name="name">Card</field>
+        <field name="code">card</field>
+        <field name="sequence">10</field>
+        <field name="provider_id" ref="payment_provider_roki"/>
+        <field name="image" type="bytes" file="payment/static/img/card.png"/>
+        <field name="support_tokenization">False</field>
+        <field name="support_refund">partial</field>
+    </record>
+
+</odoo>
