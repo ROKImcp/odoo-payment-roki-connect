@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="payment_provider_roki_connect" model="payment.provider">
+        <!-- Icono de la marca en la tarjeta del proveedor (sale de static/description/icon.png). -->
+        <field name="image_128" type="base64" file="payment_roki_connect/static/description/icon.png"/>
+        <field name="name">ROKI Connect</field>
+        <field name="code">roki_connect</field>
+        <field name="display_as">Credit or debit card (ROKI Connect)</field>
+        <field name="sequence">30</field>
+        <field name="state">disabled</field>
+        <field name="is_published" eval="False"/>
+        <field name="allow_tokenization" eval="False"/>
+        <field name="allow_express_checkout" eval="False"/>
+        <field name="redirect_form_view_id" ref="payment_roki_connect.redirect_form"/>
+        <field name="payment_icon_ids"
+               eval="[(6, 0, [
+                   ref('payment.payment_icon_cc_visa'),
+                   ref('payment.payment_icon_cc_mastercard'),
+               ])]"/>
+    </record>
+
+</odoo>

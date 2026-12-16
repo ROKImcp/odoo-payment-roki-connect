@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">ROKI Connect Payment Transaction Form</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_void']" position="after">
+                <button type="object"
+                        name="action_roki_connect_void"
+                        string="Void on ROKI Connect"
+                        confirm="This voids the payment on ROKI Connect. It only works before the payment is settled (afterwards, use a refund) and it cannot be undone. Continue?"
+                        attrs="{'invisible': ['|', ('provider_code', '!=', 'roki_connect'), ('state', 'not in', ('pending', 'done'))]}"/>
+            </xpath>
+            <xpath expr="//field[@name='provider_reference']" position="after">
+                <field name="roki_connect_transaction_id"
+                       attrs="{'invisible': [('provider_code', '!=', 'roki_connect')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
