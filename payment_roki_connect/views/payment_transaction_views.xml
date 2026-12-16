@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">ROKI Connect Transaction Form</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <!-- `provider_code` is already present (invisible) in the inherited view. -->
+            <field name="provider_reference" position="after">
+                <field name="operation" invisible="1"/>
+                <field name="roki_connect_payment_id"
+                       readonly="1"
+                       invisible="provider_code != 'roki_connect'"/>
+                <field name="roki_connect_last_event_id"
+                       readonly="1"
+                       invisible="provider_code != 'roki_connect'"
+                       groups="base.group_no_one"/>
+            </field>
+            <header position="inside">
+                <button type="object"
+                        name="action_roki_connect_void"
+                        string="Void on ROKI Connect"
+                        confirm="This cancels the payment on ROKI Connect. Use it only before the payment has been settled; afterwards, use a refund instead."
+                        invisible="provider_code != 'roki_connect' or operation == 'refund' or state not in ('pending', 'done')"/>
+            </header>
+        </field>
+    </record>
+
+</odoo>

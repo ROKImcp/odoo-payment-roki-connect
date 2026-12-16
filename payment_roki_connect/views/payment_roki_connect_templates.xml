@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="redirect_form">
+        <!-- ROKI Connect returns a unique hosted checkout URL for each payment request. A form
+             submitted with the GET method drops the query string of its action, so the params of
+             the checkout URL are re-added as hidden inputs. -->
+        <form t-att-action="api_url" method="get">
+            <t t-foreach="url_params" t-as="param">
+                <input type="hidden" t-att-name="param" t-att-value="url_params[param]"/>
+            </t>
+        </form>
+    </template>
+
+</odoo>

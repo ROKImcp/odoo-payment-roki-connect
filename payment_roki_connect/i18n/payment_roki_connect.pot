@@ -1,0 +1,217 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_roki_connect
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: ROKI\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: \n"
+"Plural-Forms: \n"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+msgid "Could not establish the connection to the API."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "No transaction found matching reference %s."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "Received data with invalid payment status: %s"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Received data with missing payment id."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Received data with missing reference and missing payment id."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Received data with missing status."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_connect_webhook_url
+msgid "Register this URL in the ROKI portal, under Webhooks, for the same environment as the secret key, then copy the signing secret it shows into Webhook Secret."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields.selection,name:payment_roki_connect.selection__payment_provider__code__roki_connect
+msgid "ROKI Connect"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_transaction__roki_connect_last_event_id
+msgid "ROKI Connect Last Event ID"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_transaction__roki_connect_payment_id
+msgid "ROKI Connect Payment ID"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "ROKI Connect reported the payment as %s."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_provider__roki_connect_secret_key
+msgid "ROKI Connect Secret Key"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_provider__roki_connect_webhook_secret
+msgid "ROKI Connect Webhook Secret"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+#, python-format
+msgid "ROKI Connect: a provider in Test Mode requires a test key starting with '%s'. Enable the provider to use a production key."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+#, python-format
+msgid "ROKI Connect: an enabled provider requires a production key starting with '%s'. Switch the provider to Test Mode to use a test key."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.actions.server,name:payment_roki_connect.cron_poll_pending_transactions_ir_actions_server
+msgid "ROKI Connect: poll pending transactions"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "ROKI Connect: this payment cannot be refunded because it has not been charged yet (no transaction id). Void it instead."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "ROKI Connect: this payment cannot be voided because it has not been charged yet (no transaction id)."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_provider_form
+msgid "Secret Key"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_connect_secret_key
+msgid "The API key issued by ROKI Connect. Keys starting with 'sk_test_' target the test environment; keys starting with 'sk_live_' target the production environment."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+#, python-format
+msgid "The communication with the API failed. ROKI Connect gave us the following information: %s"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_connect_last_event_id
+msgid "The id of the last webhook event processed for this transaction. It is used to discard the notifications that ROKI Connect sends more than once."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_connect_payment_id
+msgid "The id of the payment resource created on ROKI Connect. It is used to poll the payment status and to match the webhook notifications."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "The payment could not be created; the API returned no checkout URL."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "The payment was declined (%s)."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "The payment was not confirmed: ROKI Connect reported %(amount)s %(currency)s but the transaction is for %(expected)s %(expected_currency)s. Check the payment in the ROKI portal before delivering the order."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "The payment with reference %(ref)s was reported as %(status)s by ROKI Connect."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_connect_webhook_secret
+msgid "The signing secret shown in the ROKI portal, under Webhooks, after registering the Webhook URL. ROKI Connect signs every notification with it; notifications are rejected while this is empty."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_transaction_form
+msgid "This cancels the payment on ROKI Connect. Use it only before the payment has been settled; afterwards, use a refund instead."
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "This transaction is not handled by ROKI Connect."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_transaction_form
+msgid "Void on ROKI Connect"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Voided from Odoo through ROKI Connect."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_provider_form
+msgid "Webhook Secret"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_provider__roki_connect_webhook_url
+msgid "Webhook URL"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_provider_form
+msgid "whsec_..."
+msgstr ""
