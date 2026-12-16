@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!--
+        In 15.0 the base `payment` module pre-declares one `payment.acquirer` record per acquirer
+        it ships, which is why the official modules write records with a `payment.` prefixed id and
+        only fill in `provider` and the support flags.
+
+        A third-party acquirer has no such placeholder, so the whole record is created here, in
+        this module's own namespace. `state` is left to its default of 'disabled' so that nothing
+        goes live before the keys are entered.
+    -->
+    <record id="payment_acquirer_roki" model="payment.acquirer">
+        <!-- Icono de la marca en la tarjeta del proveedor (sale de static/description/icon.png). -->
+        <field name="image_128" type="base64" file="payment_roki_connect/static/description/icon.png"/>
+        <field name="name">ROKI Connect</field>
+        <field name="provider">roki</field>
+        <field name="display_as">Card (ROKI Connect)</field>
+        <field name="redirect_form_view_id" ref="payment_roki_connect.redirect_form"/>
+        <field name="description" type="html">
+            <p>
+                Accept card payments in Honduran lempiras through ROKI Connect.
+            </p>
+            <ul class="list-inline">
+                <li class="list-inline-item"><i class="fa fa-check"/>Hosted checkout</li>
+                <li class="list-inline-item"><i class="fa fa-check"/>Signed webhooks</li>
+                <li class="list-inline-item"><i class="fa fa-check"/>Void and refund</li>
+            </ul>
+        </field>
+        <!-- The hosted checkout charges immediately, so there is no separate authorization step
+             and no manual capture. -->
+        <field name="support_authorization">False</field>
+        <field name="support_fees_computation">False</field>
+        <!-- POST /payments/{transaction_id}/refund takes an amount, so partial refunds work. -->
+        <field name="support_refund">partial</field>
+        <field name="support_tokenization">False</field>
+    </record>
+
+    <!--
+        15.0 has no standalone `payment.method` model: a payment method is an
+        `account.payment.method` record whose `code` matches the provider, and which
+        `_get_default_payment_method_id` returns so that `_ensure_payment_method_line` can build
+        the `account.payment.method.line` of the journal.
+    -->
+    <record id="payment_method_roki" model="account.payment.method">
+        <field name="name">ROKI Connect</field>
+        <field name="code">roki</field>
+        <field name="payment_type">inbound</field>
+    </record>
+
+</odoo>

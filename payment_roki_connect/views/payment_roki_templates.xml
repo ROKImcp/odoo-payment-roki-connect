@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        The ROKI Connect checkout is hosted, so there is nothing to post: the customer is only
+        carried to the `checkout_url` that the API returned. The form is therefore submitted with
+        a GET.
+
+        A GET submission replaces the whole query string of the action URL, so
+        `_get_specific_rendering_values` splits the query string off `checkout_url` and hands it
+        back as `url_params`; the loop below puts it right back on the wire.
+    -->
+    <template id="redirect_form">
+        <form t-att-action="api_url" method="get">
+            <input type="hidden" t-foreach="url_params" t-as="url_param"
+                   t-att-name="url_param" t-att-value="url_params[url_param]"/>
+        </form>
+    </template>
+
+</odoo>

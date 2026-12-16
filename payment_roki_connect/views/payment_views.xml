@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_acquirer_form" model="ir.ui.view">
+        <field name="name">payment.acquirer.form.inherit.roki</field>
+        <field name="model">payment.acquirer</field>
+        <field name="inherit_id" ref="payment.payment_acquirer_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='acquirer']" position="inside">
+                <group attrs="{'invisible': [('provider', '!=', 'roki')]}">
+                    <field name="roki_secret_key" password="True"
+                           attrs="{'required': [('provider', '=', 'roki'), ('state', '!=', 'disabled')]}"/>
+                    <field name="roki_webhook_secret" password="True"/>
+                    <field name="roki_environment"/>
+                    <field name="roki_api_base_url" groups="base.group_no_one"/>
+                    <field name="roki_return_url" readonly="1" widget="CopyClipboardChar"/>
+                    <field name="roki_webhook_url" readonly="1" widget="CopyClipboardChar"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">payment.transaction.form.inherit.roki</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='acquirer_reference']" position="after">
+                <field name="roki_payment_id"
+                       attrs="{'invisible': [('provider', '!=', 'roki')]}"/>
+                <field name="roki_transaction_id"
+                       attrs="{'invisible': [('provider', '!=', 'roki')]}"/>
+                <!-- ROKI Connect voids a payment before it settles and refunds it afterwards.
+                     `support_authorization` is False, so Odoo never draws its own void button. -->
+                <button name="action_roki_void" type="object" string="Void at ROKI Connect"
+                        class="btn-link" icon="fa-ban"
+                        confirm="The payment will be voided at ROKI Connect. Continue?"
+                        attrs="{'invisible': ['|', '|',
+                                ('provider', '!=', 'roki'),
+                                ('roki_transaction_id', '=', False),
+                                ('state', 'not in', ('pending', 'authorized', 'done'))]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
