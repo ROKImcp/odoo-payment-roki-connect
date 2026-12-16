@@ -1,0 +1,226 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_roki_connect
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: ROKI\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: \n"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+#, python-format
+msgid "A provider in Test mode needs a sandbox secret key (starting with %s). Enter your sandbox key, or enable the provider."
+msgstr "Un proveedor en modo de prueba necesita una llave secreta de pruebas (que empiece con %s). Ingrese su llave de pruebas o habilite el proveedor."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+#, python-format
+msgid "An Enabled provider needs a live secret key (starting with %s). Enter your live key, or set the provider to Test mode."
+msgstr "Un proveedor habilitado necesita una llave secreta de producción (que empiece con %s). Ingrese su llave de producción o ponga el proveedor en modo de prueba."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+msgid "Could not connect to the ROKI Connect API. Please try again in a few minutes."
+msgstr "No se pudo conectar con la API de ROKI Connect. Vuelva a intentarlo en unos minutos."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Only a confirmed payment can be voided at ROKI Connect. For a payment that has already settled, use a refund."
+msgstr "Solo un pago confirmado se puede anular en ROKI Connect. Si el pago ya se liquidó, use un reembolso."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Only ROKI Connect transactions can be voided here."
+msgstr "Aquí solo se pueden anular transacciones de ROKI Connect."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "Received data with an unknown payment status: %s"
+msgstr "Se recibieron datos con un estado de pago desconocido: %s"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Received data without the payment id."
+msgstr "Se recibieron datos sin el identificador del pago."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Received data without the payment status."
+msgstr "Se recibieron datos sin el estado del pago."
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_webhook_url
+msgid "Register this URL in the ROKI Connect merchant portal, under Webhooks, in the same environment as your secret key (sandbox or live). Then copy the signing secret that the portal shows into the Webhook Secret field."
+msgstr "Registre esta URL en el portal de comercios de ROKI Connect, en la sección Webhooks, en el mismo ambiente que su llave secreta (pruebas o producción). Después copie el secreto de firma que muestra el portal en el campo Secreto del webhook."
+
+#. module: payment_roki_connect
+#: model:ir.model.fields.selection,name:payment_roki_connect.selection__payment_provider__code__roki
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_transaction_form
+msgid "ROKI Connect"
+msgstr "ROKI Connect"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "ROKI Connect has not charged the payment %s yet, so there is nothing to void or refund. Wait until it is approved and try again."
+msgstr "ROKI Connect todavía no ha cobrado el pago %s, así que no hay nada que anular ni reembolsar. Espere a que se apruebe y vuelva a intentarlo."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "ROKI Connect rejected the refund with the status %s."
+msgstr "ROKI Connect rechazó el reembolso con el estado %s."
+
+#. module: payment_roki_connect
+#: model:ir.actions.server,name:payment_roki_connect.cron_roki_poll_pending_transactions_ir_actions_server
+msgid "ROKI Connect: check pending payments"
+msgstr "ROKI Connect: consultar pagos pendientes"
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_provider__roki_secret_key
+msgid "ROKI Secret Key"
+msgstr "Llave secreta de ROKI"
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_transaction__roki_transaction_id
+msgid "ROKI Transaction ID"
+msgstr "ID de transacción de ROKI"
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_provider__roki_webhook_secret
+msgid "ROKI Webhook Secret"
+msgstr "Secreto del webhook de ROKI"
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_provider_form
+msgid "Secret Key"
+msgstr "Llave secreta"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "The amount confirmed by ROKI Connect (%(paid)s %(paid_currency)s) does not match this transaction (%(amount)s %(currency)s), so it was not confirmed. Review the payment in the ROKI Connect merchant portal before delivering the order."
+msgstr "El monto que confirmó ROKI Connect (%(paid)s %(paid_currency)s) no coincide con el de esta transacción (%(amount)s %(currency)s), por eso no se confirmó. Revise el pago en el portal de comercios de ROKI Connect antes de entregar el pedido."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "The API did not return the payment id or the checkout link. Please try again; if it keeps happening, contact ROKI Connect support."
+msgstr "La API no devolvió el identificador del pago ni el enlace de pago. Vuelva a intentarlo; si sigue ocurriendo, contacte al soporte de ROKI Connect."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/const.py:0
+msgid "The card details are invalid."
+msgstr "Los datos de la tarjeta no son válidos."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/const.py:0
+msgid "The card has insufficient funds."
+msgstr "La tarjeta no tiene fondos suficientes."
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_transaction_id
+msgid "The charge identifier at ROKI Connect (transaction_id). It stays empty until the payment is charged, and it is the one used to void and to refund. Not to be confused with the Provider Reference, which holds the payment id."
+msgstr "El identificador del cobro en ROKI Connect (transaction_id). Queda vacío hasta que el pago se cobra, y es el que se usa para anular y para reembolsar. No debe confundirse con la referencia del proveedor, que guarda el identificador del pago."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/const.py:0
+msgid "The issuing bank declined the transaction."
+msgstr "El banco emisor rechazó la transacción."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/const.py:0
+msgid "The issuing bank did not authorize the transaction."
+msgstr "El banco emisor no autorizó la transacción."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+#, python-format
+msgid "The payment %(payment_id)s belongs to the reference %(other)s, not to %(ref)s."
+msgstr "El pago %(payment_id)s pertenece a la referencia %(other)s, no a %(ref)s."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/const.py:0
+msgid "The payment session expired before it was completed."
+msgstr "La sesión de pago expiró antes de completarse."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/const.py:0
+msgid "The payment was declined. Please try another card or contact your bank."
+msgstr "El pago fue rechazado. Intente con otra tarjeta o comuníquese con su banco."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/const.py:0
+msgid "The payment was voided."
+msgstr "El pago fue anulado."
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_provider.py:0
+#, python-format
+msgid "The ROKI Connect API rejected the request (HTTP %(status)s): %(error)s. Check the secret key in the provider settings."
+msgstr "La API de ROKI Connect rechazó la solicitud (HTTP %(status)s): %(error)s. Revise la llave secreta en la configuración del proveedor."
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_secret_key
+msgid "The secret API key of your ROKI Connect account, from the merchant portal. Its prefix sets the environment: sk_test_ for the sandbox (Test mode) and sk_live_ for production (Enabled)."
+msgstr "La llave secreta de la API de su cuenta de ROKI Connect, del portal de comercios. Su prefijo define el ambiente: sk_test_ para pruebas (modo de prueba) y sk_live_ para producción (habilitado)."
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_webhook_secret
+msgid "The signing secret that the ROKI Connect merchant portal shows when you register the Webhook URL (Webhooks section). It verifies the ROKI-Signature header of every notification. While it is empty, notifications are rejected and payments are only confirmed by the periodic check."
+msgstr "El secreto de firma que muestra el portal de comercios de ROKI Connect al registrar la URL del webhook (sección Webhooks). Verifica el encabezado ROKI-Signature de cada notificación. Mientras esté vacío, las notificaciones se rechazan y los pagos solo se confirman con la consulta periódica."
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_transaction_form
+msgid "This voids the payment at ROKI Connect. It only works before the payment settles; after that, use a refund. Do you want to continue?"
+msgstr "Esto anula el pago en ROKI Connect. Solo funciona antes de que el pago se liquide; después, use un reembolso. ¿Desea continuar?"
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_transaction_form
+msgid "Void at ROKI"
+msgstr "Anular en ROKI"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_transaction.py:0
+msgid "Voided at ROKI Connect."
+msgstr "Anulado en ROKI Connect."
+
+#. module: payment_roki_connect
+#: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_provider_form
+msgid "Webhook Secret"
+msgstr "Secreto del webhook"
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_provider__roki_webhook_url
+msgid "Webhook URL"
+msgstr "URL del webhook"
