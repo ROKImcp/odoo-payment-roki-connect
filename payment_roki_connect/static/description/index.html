@@ -1,0 +1,112 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">ROKI Connect for Odoo 18.0</h2>
+    <h3 class="oe_slogan">Card payments in Honduran lempiras, confirmed on their own.</h3>
+    <div class="oe_span12 text-center">
+      <img class="oe_picture oe_screenshot" src="banner.png" alt="ROKI Connect" style="max-width:560px;width:100%"/>
+    </div>
+    <p class="oe_mt32" style="text-align:center">
+      ROKI Connect is a Honduran payment gateway. This module adds it to Odoo as a payment provider:
+      your customers pay by card on ROKI's secure page, and the order is confirmed when ROKI says the
+      money moved.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <h3 class="oe_slogan">How it works</h3>
+    <div class="oe_span6">
+      <ul class="oe_mt32">
+        <li><b>Hosted checkout.</b> Card details are typed on ROKI's page. They never reach your Odoo
+          server, and this module never sees or stores them.</li>
+        <li><b>Signed notifications.</b> Each ROKI webhook is checked with HMAC-SHA256 over the raw
+          body, in constant time, with a 5-minute replay window, before anything is looked up.</li>
+        <li><b>The API has the last word.</b> The status and the amount are re-read from ROKI for
+          every notification. A browser coming back from the checkout confirms nothing by itself.</li>
+      </ul>
+    </div>
+    <div class="oe_span6">
+      <ul class="oe_mt32">
+        <li><b>Automatic reconciliation.</b> A scheduled action asks ROKI every 15 minutes about
+          pending payments of the last 3 days, so a lost notification never leaves an order stuck.</li>
+        <li><b>Refunds and voids from Odoo.</b> Full or partial refunds with Odoo's own Refund
+          button, and a Void at ROKI button while the payment has not settled.</li>
+        <li><b>Clear errors, in English and Spanish.</b> A sandbox key in live mode, a rejected key or
+          an unreachable API each say what happened and what to do.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3 class="oe_slogan">Screenshots</h3>
+    <div class="oe_span12 text-center">
+      <p class="oe_mt32">The provider form: secret key and signing secret hidden, Webhook URL ready to copy.</p>
+      <img class="oe_picture oe_screenshot" src="screenshot_1.png" alt="ROKI Connect provider settings" style="width:100%;max-width:1000px"/>
+      <p class="oe_mt32">Your customer picks ROKI Connect and pays in lempiras on ROKI's hosted page.</p>
+      <img class="oe_picture oe_screenshot" src="screenshot_2.png" alt="Paying with ROKI Connect" style="width:100%;max-width:1000px"/>
+      <p class="oe_mt32">Back in Odoo, the payment is confirmed only after ROKI's API confirms status and amount.</p>
+      <img class="oe_picture oe_screenshot" src="screenshot_3.png" alt="Payment confirmed" style="width:100%;max-width:1000px"/>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <h3 class="oe_slogan">Setting it up</h3>
+    <div class="oe_span12">
+      <ol class="oe_mt32">
+        <li>Install the module, then open <b>Invoicing / Website &rarr; Configuration &rarr; Payment
+          Providers &rarr; ROKI Connect</b>.</li>
+        <li>Paste your secret key: <code>sk_test_</code> keys use the sandbox and
+          <code>sk_live_</code> keys take real payments.</li>
+        <li>Copy the <b>Webhook URL</b> shown on that form, register it in the ROKI portal
+          (Webhooks) in the same environment, and paste the signing secret it shows into
+          <b>Webhook Signing Secret</b>.</li>
+        <li>Make sure the order currency is <b>HNL</b>, publish the provider, and place one test order
+          with a sandbox key before taking real money.</li>
+      </ol>
+      <p>A ROKI merchant account is required to obtain the keys. ROKI Connect charges in Honduran
+        lempiras (HNL) only: the provider is not offered for orders in other currencies.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3 class="oe_slogan">En español</h3>
+    <div class="oe_span12">
+      <p class="oe_mt32">
+        <b>ROKI Connect para Odoo 18.0.</b> Cobre con tarjeta en lempiras desde su propio Odoo. El
+        cliente paga en la página segura de ROKI (los datos de la tarjeta nunca pasan por su
+        servidor) y la orden se confirma con la notificación firmada de ROKI, que el módulo verifica
+        y contrasta con la API: estado y monto. Si una notificación se pierde, la conciliación
+        automática cada 15 minutos la recupera. Reembolsos totales o parciales y anulaciones desde
+        Odoo. Pantallas y mensajes en español y en inglés.
+      </p>
+      <ol>
+        <li>Instale el módulo y abra <b>Configuración &rarr; Proveedores de pago &rarr; ROKI
+          Connect</b>.</li>
+        <li>Pegue su llave secreta (<code>sk_test_</code> para pruebas, <code>sk_live_</code> para
+          producción).</li>
+        <li>Registre la <b>URL del webhook</b> que muestra el formulario en el portal de ROKI
+          (Webhooks) y pegue el secreto de firma en <b>Secreto de firma del webhook</b>.</li>
+        <li>Use moneda <b>HNL</b>, publique el proveedor y haga una orden de prueba con la llave de
+          pruebas antes de cobrar de verdad.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <h3 class="oe_slogan">Support / Soporte</h3>
+    <p class="oe_mt32" style="text-align:center">
+      Free module, LGPL-3. Questions, setup help or a merchant account:
+      <a href="mailto:soporte@roki.la">soporte@roki.la</a> &middot;
+      <a href="https://connect.roki.la">connect.roki.la</a>
+    </p>
+  </div>
+</section>
