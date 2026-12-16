@@ -9,7 +9,7 @@
     'summary': "Accept card payments in Honduran lempiras (HNL) with ROKI Connect's hosted checkout.",
     'description': "Hosted card checkout, signed webhooks, automatic reconciliation, refunds and voids "
                    "for ROKI Connect, the Honduran payment gateway.",
-    'author': "Danilo Antunez, ROKI",
+    'author': "ROKI",
     'maintainer': "ROKI",
     'website': "https://connect.roki.la",
     'support': "soporte@roki.la",
