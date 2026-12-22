@@ -155,6 +155,9 @@ class PaymentTransaction(models.Model):
         if self.provider_code != 'roki':
             return super()._extract_amount_data(payment_data)
 
+        if self.operation == 'refund':
+            return None  # ROKI can apply a different amount (see `payment_refund_request.py`).
+
         amount = payment_data.get('amount')
         if amount is None:
             return None
@@ -175,10 +178,14 @@ class PaymentTransaction(models.Model):
         if self.provider_code != 'roki':
             return super()._apply_updates(notification_data)
 
-        # Un reembolso no se relee del API: la respuesta del POST /refund ya es el resultado, y el
-        # GET /payments/{id} habla del pago original, no de esta transaccion hija.
+        # GET /payments/{id} habla del pago original, no de esta transaccion hija. Un reembolso sigue
+        # su propia solicitud (ver `payment_refund_request.py`).
         if self.operation == 'refund':
-            self._roki_apply_refund_result(notification_data)
+            if notification_data.get('id') and notification_data.get('refund_request'):
+                self.provider_reference = str(notification_data['id'])
+            if notification_data.get('transaction_id'):
+                self.roki_transaction_id = str(notification_data['transaction_id'])
+            self._roki_apply_refund_request(notification_data)
             return
 
         # Actualizar la referencia del proveedor.
@@ -322,29 +329,6 @@ class PaymentTransaction(models.Model):
         # base de datos se revierte: es seguro fuera del cron.
         self.with_context(payment_safe_write=True).roki_transaction_id = str(charge_id)
         return self.roki_transaction_id
-
-    def _roki_apply_refund_result(self, refund_data):
-        """ Dejar la transaccion de reembolso en el estado que devolvio ROKI.
-
-        Note: se llama desde `_apply_updates`, o sea dentro del cron de pagos.
-
-        :param dict refund_data: La respuesta de POST /payments/{transaction_id}/refund.
-        :return: None
-        """
-        if refund_data.get('id'):
-            self.provider_reference = str(refund_data['id'])
-        if refund_data.get('transaction_id'):
-            self.roki_transaction_id = str(refund_data['transaction_id'])
-
-        refund_status = str(refund_data.get('status') or 'approved').lower()
-        if refund_status in const.PAYMENT_STATUS_MAPPING['done']:
-            self._set_done()
-        elif refund_status in const.PAYMENT_STATUS_MAPPING['pending']:
-            self._set_pending()
-        else:
-            self._set_error("ROKI Connect: " + _(
-                "The refund was rejected with the status %s.", refund_status
-            ))
 
     def action_roki_void(self):
         """ Anular el pago en ROKI Connect antes de que se liquide y cancelar la transaccion.
