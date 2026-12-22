@@ -3,7 +3,7 @@
 
 # The base URL of the ROKI Connect API. It is the same for both environments; the environment is
 # selected by the prefix of the secret key (`sk_test_` or `sk_live_`).
-API_BASE_URL = 'https://aura.roki.systems/api/connect/v1'
+API_BASE_URL = 'https://api.roki.la/api/connect/v1'
 
 # The route of the webhook, shown on the provider form so that it can be registered in the portal.
 # Must stay equal to `RokiConnectController._webhook_url`.

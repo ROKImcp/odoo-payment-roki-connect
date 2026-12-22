@@ -163,7 +163,7 @@ class PaymentTransaction(models.Model):
             'provider_reference': self.provider_reference,
             'roki_connect_transaction_id': self.roki_connect_transaction_id,
         })
-        refund_tx._handle_notification_data('roki_connect', response_content)
+        refund_tx._roki_connect_apply_refund_request(response_content)
 
         return refund_tx
 
@@ -289,8 +289,7 @@ class PaymentTransaction(models.Model):
         ).lower()
 
         if self.operation == 'refund':
-            self._roki_connect_process_refund_status(payment_status)
-            return
+            return  # Refunds follow their own request (see `payment_refund_request.py`).
 
         if not payment_status:
             # El regreso del checkout no trae estado (sus datos no son firmados) y el API no
@@ -403,29 +402,6 @@ class PaymentTransaction(models.Model):
             self.reference, pprint.pformat(payment_data)
         )
         return payment_data or notification_data
-
-    def _roki_connect_process_refund_status(self, payment_status):
-        """ Update the state of a refund transaction based on the status of the refund.
-
-        Note: `self.ensure_one()`
-
-        :param str payment_status: The status of the refund, as returned by ROKI Connect.
-        :return: None
-        """
-        self.ensure_one()
-
-        if payment_status in const.PAYMENT_STATUS_MAPPING['error']:
-            self._set_error("ROKI Connect: " + _(
-                "The refund was declined with the status '%s'.", payment_status
-            ))
-        elif payment_status in const.PAYMENT_STATUS_MAPPING['pending']:
-            self._set_pending()
-        else:
-            # A refund request that did not raise an error is considered successful; ROKI Connect
-            # answers either with the refunded payment or with an empty acknowledgment.
-            self._set_done()
-            # The webhook of a refund is not always sent back; post-process it right away.
-            self.env.ref('payment.cron_post_process_payment_tx')._trigger()
 
     def _roki_connect_register_external_refund(self, payment_data):
         """ Create and confirm the refund transaction of a payment refunded outside of Odoo.
