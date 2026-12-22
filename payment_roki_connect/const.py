@@ -8,7 +8,7 @@ _lt = LazyTranslate(__name__)
 
 # URL base de la API de ROKI Connect. El entorno (pruebas o produccion) NO lo define la URL sino el
 # prefijo de la llave secreta.
-API_URL = 'https://aura.roki.systems/api/connect/v1'
+API_URL = 'https://api.roki.la/api/connect/v1'
 
 # Prefijos de las llaves secretas, usados para detectar a que entorno pertenecen las credenciales.
 LIVE_KEY_PREFIX = 'sk_live_'

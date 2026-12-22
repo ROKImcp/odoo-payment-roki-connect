@@ -363,15 +363,7 @@ class PaymentTransaction(models.Model):
         if refund_data.get('transaction_id'):
             refund_tx.roki_transaction_id = str(refund_data['transaction_id'])
 
-        refund_status = str(refund_data.get('status') or 'approved').lower()
-        if refund_status in const.PAYMENT_STATUS_MAPPING['done']:
-            refund_tx._set_done()
-        elif refund_status in const.PAYMENT_STATUS_MAPPING['pending']:
-            refund_tx._set_pending()
-        else:
-            refund_tx._set_error("ROKI Connect: " + _(
-                "ROKI Connect rejected the refund with the status %s.", refund_status
-            ))
+        refund_tx._roki_apply_refund_request(refund_data)
         return refund_tx
 
     # === BUSINESS METHODS - CRON === #
