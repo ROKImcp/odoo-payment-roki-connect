@@ -339,8 +339,8 @@ class PaymentTransaction(models.Model):
     def _roki_process_refund_notification(self, data):
         """ Record a refund reported by ROKI Connect on the source transaction.
 
-        A refund asked for from Odoo already created and confirmed its own refund transaction in
-        `_send_refund_request`, so the notification only confirms it. A refund started from the
+        A refund asked for from Odoo has its own refund transaction, which is confirmed when ROKI
+        applies the request (see `payment_refund_request.py`). A refund started from the
         ROKI Connect back-office has no counterpart in Odoo, and is logged on the linked invoices
         and payment so that the accountant can reconcile it.
 
@@ -401,7 +401,7 @@ class PaymentTransaction(models.Model):
             f'payments/{self.roki_transaction_id}/refund', payload={'amount': refund_amount}
         )
         _logger.info(
-            "refunded the ROKI Connect payment of transaction %s:\n%s",
+            "requested the refund of the ROKI Connect payment of transaction %s:\n%s",
             self.reference, pprint.pformat(refund_data)
         )
 
@@ -410,10 +410,7 @@ class PaymentTransaction(models.Model):
             'roki_transaction_id': self.roki_transaction_id,
             'acquirer_reference': str(refund_data.get('id') or self.roki_transaction_id),
         })
-        # The refund goes through neither a redirect nor a webhook of its own, so its state and its
-        # post-processing are settled here; otherwise no `account.payment` is ever created for it.
-        refund_tx._set_done()
-        refund_tx._finalize_post_processing()
+        refund_tx._roki_apply_refund_request(refund_data)
         return refund_tx
 
     def _send_void_request(self):
@@ -470,6 +467,7 @@ class PaymentTransaction(models.Model):
             ('provider', '=', 'roki'),
             ('state', 'in', ('draft', 'pending')),
             ('roki_payment_id', '!=', False),
+            ('operation', '!=', 'refund'),
             # Leave the webhook a few minutes to win the race, and stop chasing stale checkouts.
             ('create_date', '<', now - relativedelta(minutes=5)),
             ('create_date', '>', now - relativedelta(days=7)),

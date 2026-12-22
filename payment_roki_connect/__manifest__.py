@@ -3,7 +3,7 @@
 
 {
     'name': "Payment Acquirer: ROKI Connect",
-    'version': '15.0.1.2.0',
+    'version': '15.0.1.2.1',
     'category': 'Accounting/Payment Acquirers',
     'sequence': 350,
     'summary': "Accept card payments in Honduran lempiras (HNL) with ROKI Connect's hosted checkout.",

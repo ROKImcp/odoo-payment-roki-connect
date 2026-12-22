@@ -72,6 +72,13 @@ msgid "Received data with neither an external reference nor a payment id."
 msgstr "Se recibieron datos sin referencia externa ni identificador de pago."
 
 #. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "Refund request #%s sent to ROKI. The refund is confirmed when ROKI applies it."
+msgstr "Solicitud de reembolso #%s enviada a ROKI. El reembolso se confirma cuando ROKI la aplica."
+
+#. module: payment_roki_connect
 #: model:ir.model.fields,help:payment_roki_connect.field_payment_acquirer__roki_webhook_url
 msgid "Register this URL in the ROKI portal, under Webhooks, for the same environment as the secret key, then copy the signing secret it shows into ROKI Webhook Secret."
 msgstr "Registre esta URL en el portal de ROKI, en Webhooks, para el mismo ambiente que la llave secreta, y copie el secreto de firma que le muestra en Secreto del webhook de ROKI."
@@ -90,6 +97,12 @@ msgstr "URL de la API de ROKI"
 #: model:ir.model.fields.selection,name:payment_roki_connect.selection__payment_acquirer__provider__roki
 msgid "ROKI Connect"
 msgstr "ROKI Connect"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+msgid "ROKI Connect did not confirm the refund request. Check it in the ROKI merchant portal before trying again."
+msgstr "ROKI Connect no confirmó la solicitud de reembolso. Revísela en el portal de comercio de ROKI antes de intentarlo de nuevo."
 
 #. module: payment_roki_connect
 #. odoo-python
@@ -135,6 +148,18 @@ msgid "ROKI Payment ID"
 msgstr "ID de pago de ROKI"
 
 #. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_transaction__roki_refund_request_id
+msgid "ROKI Refund Request"
+msgstr "Solicitud de reembolso en ROKI"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "ROKI rejected the refund request #%(number)s. %(reason)s"
+msgstr "ROKI rechazó la solicitud de reembolso #%(number)s. %(reason)s"
+
+#. module: payment_roki_connect
 #: model:ir.model.fields,field_description:payment_roki_connect.field_payment_acquirer__roki_secret_key
 msgid "ROKI Secret Key"
 msgstr "Llave secreta de ROKI"
@@ -171,6 +196,11 @@ msgstr "La comunicación con la API falló. ROKI Connect respondió lo siguiente
 #: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_transaction_id
 msgid "The id of the settled transaction at ROKI Connect. Stays empty until the payment is actually charged, and is the id required to void or to refund it."
 msgstr "El identificador de la transacción cobrada en ROKI Connect. Queda vacío hasta que el pago se cobra, y es el que se necesita para anularlo o reembolsarlo."
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_refund_request_id
+msgid "The number of the refund request at ROKI Connect. The refund is confirmed here once ROKI applies the request."
+msgstr "El número de la solicitud de reembolso en ROKI Connect. El reembolso se confirma aquí cuando ROKI aplica la solicitud."
 
 #. module: payment_roki_connect
 #: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_payment_id

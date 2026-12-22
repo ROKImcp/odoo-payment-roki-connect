@@ -6,7 +6,7 @@ SUPPORTED_CURRENCIES = ['HNL']
 
 # Default root of the ROKI Connect API. Overridable per acquirer through `roki_api_base_url` so
 # that a staging gateway can be pointed at without patching the code.
-DEFAULT_API_BASE_URL = 'https://aura.roki.systems/api/connect/v1'
+DEFAULT_API_BASE_URL = 'https://api.roki.la/api/connect/v1'
 
 # Prefix of the secret key for each environment. The prefix, not the acquirer state, is what
 # decides which ROKI Connect environment the key talks to.
