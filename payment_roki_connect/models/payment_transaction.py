@@ -315,6 +315,7 @@ class PaymentTransaction(models.Model):
             ('provider_code', '=', 'roki_connect'),
             ('state', 'in', ['draft', 'pending']),
             ('roki_connect_payment_id', '!=', False),
+            ('operation', '!=', 'refund'),
             ('create_date', '<=', fields.Datetime.subtract(fields.Datetime.now(), minutes=5)),
             ('create_date', '>=', fields.Datetime.subtract(fields.Datetime.now(), days=2)),
         ])
@@ -353,7 +354,7 @@ class PaymentTransaction(models.Model):
         refund_tx.provider_reference = str(
             refund_data.get('transaction_id') or refund_data.get('id') or self.provider_reference
         )
-        refund_tx._set_done()
+        refund_tx._roki_connect_apply_refund_request(refund_data)
         return refund_tx
 
     def action_roki_connect_void(self):

@@ -53,6 +53,13 @@ msgid "Received data with missing status."
 msgstr ""
 
 #. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "Refund request #%s sent to ROKI. The refund is confirmed when ROKI applies it."
+msgstr ""
+
+#. module: payment_roki_connect
 #: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_connect_webhook_url
 msgid "Register this URL in the ROKI portal, under Webhooks, for the same environment as the secret key, then copy the signing secret it shows into Webhook Secret."
 msgstr ""
@@ -60,6 +67,12 @@ msgstr ""
 #. module: payment_roki_connect
 #: model:ir.model.fields.selection,name:payment_roki_connect.selection__payment_provider__code__roki_connect
 msgid "ROKI Connect"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+msgid "ROKI Connect did not confirm the refund request. Check it in the ROKI merchant portal before trying again."
 msgstr ""
 
 #. module: payment_roki_connect
@@ -121,6 +134,18 @@ msgid "ROKI Connect: this payment cannot be voided because it has not been charg
 msgstr ""
 
 #. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_transaction__roki_connect_refund_request_id
+msgid "ROKI Refund Request"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "ROKI rejected the refund request #%(number)s. %(reason)s"
+msgstr ""
+
+#. module: payment_roki_connect
 #: model_terms:ir.ui.view,arch_db:payment_roki_connect.payment_provider_form
 msgid "Secret Key"
 msgstr ""
@@ -145,6 +170,11 @@ msgstr ""
 #. module: payment_roki_connect
 #: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_connect_payment_id
 msgid "The id of the payment resource created on ROKI Connect. It is used to poll the payment status and to match the webhook notifications."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_connect_refund_request_id
+msgid "The number of the refund request at ROKI Connect. The refund is confirmed here once ROKI applies the request."
 msgstr ""
 
 #. module: payment_roki_connect
