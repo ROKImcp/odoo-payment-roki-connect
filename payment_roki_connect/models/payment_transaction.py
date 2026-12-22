@@ -150,6 +150,9 @@ class PaymentTransaction(models.Model):
         if self.provider_code != 'roki':
             return super()._extract_amount_data(payment_data)
 
+        if self.operation == 'refund':
+            return None  # ROKI can apply a different amount (see `payment_refund_request.py`).
+
         amount = payment_data.get('amount')
         if amount is None:
             return None
@@ -381,15 +384,7 @@ class PaymentTransaction(models.Model):
         if refund_data.get('transaction_id'):
             self.roki_transaction_id = str(refund_data['transaction_id'])
 
-        refund_status = str(refund_data.get('status') or 'approved').lower()
-        if refund_status in const.PAYMENT_STATUS_MAPPING['done']:
-            self._set_done()
-        elif refund_status in const.PAYMENT_STATUS_MAPPING['pending']:
-            self._set_pending()
-        else:
-            self._set_error("ROKI Connect: " + _(
-                "ROKI Connect rejected the refund with the status %s.", refund_status
-            ))
+        self._roki_apply_refund_request(refund_data)
 
     # === BUSINESS METHODS - CRON === #
 

@@ -66,6 +66,13 @@ msgid "Received data without the payment status."
 msgstr ""
 
 #. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "Refund request #%s sent to ROKI. The refund is confirmed when ROKI applies it."
+msgstr ""
+
+#. module: payment_roki_connect
 #: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_webhook_url
 msgid "Register this URL in the ROKI Connect merchant portal, under Webhooks, in the same environment as your secret key (sandbox or live). Then copy the signing secret that the portal shows into the Webhook Secret field."
 msgstr ""
@@ -78,21 +85,32 @@ msgstr ""
 
 #. module: payment_roki_connect
 #. odoo-python
-#: code:addons/payment_roki_connect/models/payment_transaction.py:0
-#, python-format
-msgid "ROKI Connect has not charged the payment %s yet, so there is nothing to void or refund. Wait until it is approved and try again."
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+msgid "ROKI Connect did not confirm the refund request. Check it in the ROKI merchant portal before trying again."
 msgstr ""
 
 #. module: payment_roki_connect
 #. odoo-python
 #: code:addons/payment_roki_connect/models/payment_transaction.py:0
 #, python-format
-msgid "ROKI Connect rejected the refund with the status %s."
+msgid "ROKI Connect has not charged the payment %s yet, so there is nothing to void or refund. Wait until it is approved and try again."
 msgstr ""
 
 #. module: payment_roki_connect
 #: model:ir.actions.server,name:payment_roki_connect.cron_roki_poll_pending_transactions_ir_actions_server
 msgid "ROKI Connect: check pending payments"
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_transaction__roki_refund_request_id
+msgid "ROKI Refund Request"
+msgstr ""
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "ROKI rejected the refund request #%(number)s. %(reason)s"
 msgstr ""
 
 #. module: payment_roki_connect
@@ -155,6 +173,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/payment_roki_connect/const.py:0
 msgid "The issuing bank did not authorize the transaction."
+msgstr ""
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_refund_request_id
+msgid "The number of the refund request at ROKI Connect. The refund is confirmed here once ROKI applies the request."
 msgstr ""
 
 #. module: payment_roki_connect

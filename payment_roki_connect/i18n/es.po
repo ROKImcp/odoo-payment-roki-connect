@@ -66,6 +66,13 @@ msgid "Received data without the payment status."
 msgstr "Se recibieron datos sin el estado del pago."
 
 #. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "Refund request #%s sent to ROKI. The refund is confirmed when ROKI applies it."
+msgstr "Solicitud de reembolso #%s enviada a ROKI. El reembolso se confirma cuando ROKI la aplica."
+
+#. module: payment_roki_connect
 #: model:ir.model.fields,help:payment_roki_connect.field_payment_provider__roki_webhook_url
 msgid "Register this URL in the ROKI Connect merchant portal, under Webhooks, in the same environment as your secret key (sandbox or live). Then copy the signing secret that the portal shows into the Webhook Secret field."
 msgstr "Registre esta URL en el portal de comercios de ROKI Connect, en la sección Webhooks, en el mismo ambiente que su llave secreta (pruebas o producción). Después copie el secreto de firma que muestra el portal en el campo Secreto del webhook."
@@ -78,22 +85,33 @@ msgstr "ROKI Connect"
 
 #. module: payment_roki_connect
 #. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+msgid "ROKI Connect did not confirm the refund request. Check it in the ROKI merchant portal before trying again."
+msgstr "ROKI Connect no confirmó la solicitud de reembolso. Revísela en el portal de comercio de ROKI antes de intentarlo de nuevo."
+
+#. module: payment_roki_connect
+#. odoo-python
 #: code:addons/payment_roki_connect/models/payment_transaction.py:0
 #, python-format
 msgid "ROKI Connect has not charged the payment %s yet, so there is nothing to void or refund. Wait until it is approved and try again."
 msgstr "ROKI Connect todavía no ha cobrado el pago %s, así que no hay nada que anular ni reembolsar. Espere a que se apruebe y vuelva a intentarlo."
 
 #. module: payment_roki_connect
-#. odoo-python
-#: code:addons/payment_roki_connect/models/payment_transaction.py:0
-#, python-format
-msgid "ROKI Connect rejected the refund with the status %s."
-msgstr "ROKI Connect rechazó el reembolso con el estado %s."
-
-#. module: payment_roki_connect
 #: model:ir.actions.server,name:payment_roki_connect.cron_roki_poll_pending_transactions_ir_actions_server
 msgid "ROKI Connect: check pending payments"
 msgstr "ROKI Connect: consultar pagos pendientes"
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,field_description:payment_roki_connect.field_payment_transaction__roki_refund_request_id
+msgid "ROKI Refund Request"
+msgstr "Solicitud de reembolso en ROKI"
+
+#. module: payment_roki_connect
+#. odoo-python
+#: code:addons/payment_roki_connect/models/payment_refund_request.py:0
+#, python-format
+msgid "ROKI rejected the refund request #%(number)s. %(reason)s"
+msgstr "ROKI rechazó la solicitud de reembolso #%(number)s. %(reason)s"
 
 #. module: payment_roki_connect
 #: model:ir.model.fields,field_description:payment_roki_connect.field_payment_provider__roki_secret_key
@@ -156,6 +174,11 @@ msgstr "El banco emisor rechazó la transacción."
 #: code:addons/payment_roki_connect/const.py:0
 msgid "The issuing bank did not authorize the transaction."
 msgstr "El banco emisor no autorizó la transacción."
+
+#. module: payment_roki_connect
+#: model:ir.model.fields,help:payment_roki_connect.field_payment_transaction__roki_refund_request_id
+msgid "The number of the refund request at ROKI Connect. The refund is confirmed here once ROKI applies the request."
+msgstr "El número de la solicitud de reembolso en ROKI Connect. El reembolso se confirma aquí cuando ROKI aplica la solicitud."
 
 #. module: payment_roki_connect
 #. odoo-python
